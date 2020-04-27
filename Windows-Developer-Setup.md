@@ -1,4 +1,4 @@
-The steps to build the MOTIS distribution you can also download can be [here](https://github.com/felixguendling/motis/blob/master/.github/workflows/windows.yml).
+The steps to build the MOTIS distribution you can also download can be found [here](https://github.com/felixguendling/motis/blob/master/.github/workflows/windows.yml).
 
 
 ***
