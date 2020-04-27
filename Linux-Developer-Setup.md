@@ -1,3 +1,9 @@
+The steps to build the MOTIS distribution you can also download can found be [here](https://github.com/felixguendling/motis/blob/master/.github/workflows/linux.yml).
+
+
+***
+
+
 On Linux, there are different options. Either you install every dependency into your system or you use the Docker container that is also used for CI builds.
 
 **Docker**:
