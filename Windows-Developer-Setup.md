@@ -1,5 +1,3 @@
-## Windows Developer Setup
-
 The steps to build the MOTIS distribution you can also download can be [here](https://github.com/felixguendling/motis/blob/master/.github/workflows/windows.yml).
 
 In the following, we list requirements and a download link. There may be other sources (like package managers) to install these and other software (for example other archive tools than 7zip, other Git distributions, etc.).
