@@ -36,3 +36,5 @@ Execute the steps from the [Dockerfile](https://github.com/motis-project/docker/
   - `ninja`
 
 This builds the MOTIS binary.
+
+*Node: Unix Makefiles are not working. Please use Ninja to build.*
