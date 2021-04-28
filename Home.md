@@ -7,3 +7,5 @@ The MOTIS GitHub Wiki contains instructions for developers on how to setup a bui
   - Developer Setup:
     - [Windows Developer Setup](https://github.com/motis-project/motis/wiki/Windows-Developer-Setup)
     - [Linux Developer Setup](https://github.com/motis-project/motis/wiki/Linux-Developer-Setup)
+  - [[Modules|Modules]]
+  - [[Tools|Tools]]
