@@ -11,9 +11,8 @@ In the following, we list requirements and a download link. There may be other s
   - Visual Studio 2019 or at least "Build Tools for Visual Studio 2019": [visualstudio.microsoft.com](https://visualstudio.microsoft.com/de/downloads/)
   - Ninja: [ninja-build.org](https://ninja-build.org/)
 
-After you have installed CMake, Git and Visual Studio listed above, follow these steps:
 
-**Build MOTIS using the command line**:
+## Build MOTIS using the command line
 
 Start menu -> `Visual Studio 2019` -> `x64 Native Tools Command Prompt for VS 2019`, then enter:
 
@@ -25,3 +24,8 @@ cd build
 cmake -GNinja -DCMAKE_BUILD_TYPE=Release ..
 ninja
 ```
+
+## Build MOTIS using CLion
+
+Make sure that the architecture is set to `amd64` (Settings -> `Build, Execution, Deployment` -> `Toolchains`).
+
