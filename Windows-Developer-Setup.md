@@ -6,7 +6,7 @@ The steps to build the MOTIS distribution you can also download can be found [he
 
 In the following, we list requirements and a download link. There may be other sources (like package managers) to install these.
 
-  - CMake 3.16 (or newer): [cmake.org](https://cmake.org/download/)
+  - CMake 3.17 (or newer): [cmake.org](https://cmake.org/download/)
   - Git: [git-scm.com](https://git-scm.com/download/win)
   - Visual Studio 2019 or at least "Build Tools for Visual Studio 2019": [visualstudio.microsoft.com](https://visualstudio.microsoft.com/de/downloads/)
   - Ninja: [ninja-build.org](https://ninja-build.org/)
