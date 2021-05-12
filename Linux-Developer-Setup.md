@@ -6,7 +6,7 @@ The steps to build the MOTIS distribution you can also download can found be [he
 Requirements:
 
 - A recent C++ compiler: Either [Clang](https://llvm.org/) 11 (or newer) or GCC 10 (or newer)
-- CMake 3.16 (or newer): [cmake.org](https://cmake.org/download/) ([Ubuntu APT Repository](https://apt.kitware.com/))
+- CMake 3.17 (or newer): [cmake.org](https://cmake.org/download/) ([Ubuntu APT Repository](https://apt.kitware.com/))
 - Ninja: [ninja-build.org](https://ninja-build.org/)
 - Git
 
