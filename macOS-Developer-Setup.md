@@ -9,7 +9,7 @@ Requirements:
 - macOS 10.14 or newer 
 - Command Line Tools for Xcode or Xcode: `xcode-select --install` or [manual download](https://developer.apple.com/downloads)
 - [Clang](https://llvm.org/) 11 (or newer)
-- [CMake](https://cmake.org/download/) 3.16 (or newer)
+- [CMake](https://cmake.org/download/) 3.17 (or newer)
 - [Ninja](https://ninja-build.org/)
 - Git
 
