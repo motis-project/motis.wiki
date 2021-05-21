@@ -53,6 +53,12 @@ Each file contains one query (JSON) per line and can be processed by MOTIS
 in batch mode. The same queries are generated for each target (in the same
 order and using the same message ids).
 
+To create a new file for a different target but with the same routing queries, use `motis-query-rewrite`, e.g.:
+
+```sh
+motis-query-rewrite --in queries-fwd-routing.txt --out queries-fwd-csa_cpu.txt --target /csa/cpu
+```
+
 ## Display routing result
 
 Routing results (including intermodal results) can be displayed in a
