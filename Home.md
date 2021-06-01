@@ -10,3 +10,4 @@ The MOTIS GitHub Wiki contains instructions for developers on how to setup a bui
   - [[Configuration]]
   - [[Modules]]
   - [[Tools]]
+  - [[Real Time Updates]]
