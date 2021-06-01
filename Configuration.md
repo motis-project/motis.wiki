@@ -93,13 +93,13 @@ batch_output_file=responses.txt
 
 When `mode=batch` is set, MOTIS will not start a web server and instead read messages in JSON format (one message per line) from `batch_input_file`, execute them (in parallel) and write the responses to `batch_output_file` (JSON format, one message per line - not necessarily in the same order as the queries in the input file, but with matching message IDs).
 
-See [Tools](https://github.com/motis-project/motis/wiki/Tools) for a list of included tools for working with messages.
+See [[Tools]] for a list of included tools for working with messages.
 
 # Tips
 
 ## Only enable the required modules
 
-You can either specify a list of modules to compile in the [CMake Options](https://github.com/motis-project/motis/wiki/CMake-Options) or specify a list of modules to load at runtime in the configuration.
+You can either specify a list of modules to compile in the [[CMake Options]] or specify a list of modules to load at runtime in the configuration.
 
 For example, to only load the `routing` and `tripbased` modules, at the top of your config.ini (before any [] blocks) add:
 
