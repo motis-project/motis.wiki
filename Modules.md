@@ -29,6 +29,8 @@
 - **rt**: Receives updates from the ris module, updates the time-dependent
   graph and stores delay information
 
+For more information see [[Real Time Updates]].
+
 ## Real-time train visualization (map)
 
 - **path**: Calculates and provides route path information
