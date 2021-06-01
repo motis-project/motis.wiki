@@ -1,5 +1,3 @@
-# MOTIS Tools
-
 ## List of tools
 
 - **motis-generator**: Generate random routing requests between stations
