@@ -8,5 +8,6 @@ The MOTIS GitHub Wiki contains instructions for developers on how to setup a bui
     - [Windows Developer Setup](https://github.com/motis-project/motis/wiki/Windows-Developer-Setup)
     - [Linux Developer Setup](https://github.com/motis-project/motis/wiki/Linux-Developer-Setup)
     - [macOS Developer Setup](https://github.com/motis-project/motis/wiki/macOS-Developer-Setup)
+    - [CMake Options](https://github.com/motis-project/motis/wiki/CMake-Options)
   - [[Modules|Modules]]
   - [[Tools|Tools]]
