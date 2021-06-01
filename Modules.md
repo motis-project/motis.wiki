@@ -1,5 +1,3 @@
-# List of MOTIS Modules
-
 ## Public transit routing algorithms
 
 - **routing**: Multi-criteria version of Dijkstra's algorithm using a
