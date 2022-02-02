@@ -111,7 +111,7 @@ The API will return a `PaxMonGetTripLoadInfosResponse` with the following fields
       - `Unknown`: No capacity information for this section available
       - `Unlimited`: Unlimited capacity
     - `capacity` (int): Capacity (max. number of passengers) (can only be used if `capacity_type` is `Known`)
-    - `passenger_cdf` (array of `PaxMonCdfEntry` objects): Cumulative distribution function of the predicted passenger distribution for this section. The list is sorted in ascending order by number of passengers.
+    - `passenger_cdf` (array of `PaxMonCdfEntry` objects): [Cumulative distribution function](https://en.wikipedia.org/wiki/Cumulative_distribution_function) (CDF) of the predicted passenger distribution for this section. The list is sorted in ascending order by number of passengers, i.e. the first entry gives the predicted minimum number of passengers and the last entry gives the predicted maximum number of passengers. See below for an example.
       - `passengers` (int)
       - `probability` (float)
     - `updated` (bool): Not used for this API
@@ -140,3 +140,28 @@ Example API request:
   "id": 0
 }
 ```
+Example CDF:
+
+```json
+[
+  {"passengers": 346, "probability": 0.000001},
+  {"passengers": 347, "probability": 0.000099},
+  {"passengers": 348, "probability": 0.002215},
+  {"passengers": 349, "probability": 0.008703},
+  {"passengers": 350, "probability": 0.020646},
+  {"passengers": 351, "probability": 0.108284},
+  {"passengers": 352, "probability": 0.361393},
+  {"passengers": 353, "probability": 0.67878},
+  {"passengers": 354, "probability": 0.879659},
+  {"passengers": 355, "probability": 0.954554},
+  {"passengers": 356, "probability": 0.982668},
+  {"passengers": 357, "probability": 0.995667},
+  {"passengers": 358, "probability": 0.9994},
+  {"passengers": 359, "probability": 0.999935},
+  {"passengers": 360, "probability": 0.999995},
+  {"passengers": 361, "probability": 1},
+  {"passengers": 362, "probability": 1}
+]
+```
+
+Based on this CDF, the predicted minimum number of passengers is 346 (with a probability of 0.0001%) and the predicted maxmimum number of passengers is 362. The probability that there are 352 or fewer passengers in the trip is 36.1393% etc.
