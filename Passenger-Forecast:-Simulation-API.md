@@ -1,6 +1,6 @@
 # Measure Simulation
 
-The `/paxforecast/apply_measures` API can be used to simulate a list of measures (both real-time updates and announcements). Simulations must be run in a separate paxmon universe.
+The `/paxforecast/apply_measures` API can be used to simulate a list of measures (both real-time updates and announcements). Simulations must be run in a separate paxmon universe. It is not possible to undo simulations - create (and destroy!) multiple universes if necessary.
 
 The API request is of type `PaxForecastApplyMeasuresRequest` and takes these parameters:
 
