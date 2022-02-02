@@ -11,3 +11,6 @@ The MOTIS GitHub Wiki contains instructions for developers on how to setup a bui
   - [[Modules]]
   - [[Tools]]
   - [[Real Time Updates]]
+  - Passenger Monitoring and Forecast (RSL)
+    - [[Passenger Monitoring API]]
+    - [[Passenger Forecast: Simulation API]]
