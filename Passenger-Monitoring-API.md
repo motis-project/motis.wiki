@@ -83,3 +83,60 @@ Example API response:
   "id": 0
 }
 ```
+
+# Trip Load Information
+
+To request load information for a trip, use the `/paxmon/trip_load_info` API with a request of type `PaxMonGetTripLoadInfosRequest` with the following fields:
+
+- `universe` (int): Paxmon universe ID
+- `trips` (list of trip IDs): List of trips for which load information should be returned
+
+The API will return a `PaxMonGetTripLoadInfosResponse` with the following fields:
+
+- `load_infos` (array of `PaxMonTripLoadInfo` objects): Load information for each requested trip, in the same order as in the request (i.e. the first entry in this array is the load information for the first trip in the request and so on)
+  - `tsi` (`TripServiceInfo` object): Trip information
+    - `trip` (`TripId` object): The trip ID
+    - `primary_station` (`Station` object): The primary trip station (usually the first scheduled stop)
+    - `secondary_station` (`Station` object): The secondary trip station (usually the last scheduled stop)
+    - `service_infos` (array of `ServiceInfo` objects): Information about train numbers, categories and lines used by this trip
+  - `edges` (array of `PaxMonEdgeLoadInfo` objects): Load information for each trip section
+    - `from` (`Station` object): Departure station of this section
+    - `to` (`Station` object): Arrival station of this section
+    - `departure_schedule_time` (unix timestamp): Scheduled departure time
+    - `departure_current_time` (unix timestamp): Current (real-time) departure time
+    - `arrival_schedule_time` (unix timestamp): Scheduled arrival time
+    - `arrival_current_time` (unix timestamp): Current (real-time) arrival time
+    - `capacity_type` (string): Type of capacity information for this section
+      - `Known`: Known capacity (see `capacity` field)
+      - `Unknown`: No capacity information for this section available
+      - `Unlimited`: Unlimited capacity
+    - `capacity` (int): Capacity (max. number of passengers) (can only be used if `capacity_type` is `Known`)
+    - `passenger_cdf` (array of `PaxMonCdfEntry` objects): Cumulative distribution function of the predicted passenger distribution for this section. The list is sorted in ascending order by number of passengers.
+      - `passengers` (int)
+      - `probability` (float)
+    - `updated` (bool): Not used for this API
+    - `possibly_over_capacity` (bool): True if this section may be over capacity, false if the maximum number of passengers predicted is within the capacity limits
+    - `expected_passengers` (int): Number of passengers according to planned journeys
+
+Example API request:
+
+```json
+{
+  "destination": { "type": "Module", "target": "/paxmon/trip_load_info" },
+  "content_type": "PaxMonGetTripLoadInfosRequest",
+  "content": {
+    "universe": 0,
+    "trips": [
+      {
+        "station_id": "8000456",
+        "train_nr": 789,
+        "time": 1569317280,
+        "target_station_id": "8000012",
+        "target_time": 1569338460,
+        "line_id": "42"
+      }
+    ]
+  },
+  "id": 0
+}
+```
