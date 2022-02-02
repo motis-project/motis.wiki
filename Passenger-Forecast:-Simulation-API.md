@@ -10,8 +10,39 @@ The API request is of type `PaxForecastApplyMeasuresRequest` and takes these par
 - `measures` (list of measures): A list of measures to simulate. See below for a list of supported measure types and their properties. Each entry in the list has this format:
   - `measure_type` (string): Type of the measure (see below)
   - `measure` (object): Properties of the measure (depending on the measure type)
+- `replace_existing` (true): If set to true, only simulate the measures given in this API call. If set to false, measures from previous calls are kept and merged with the new measures for this simulation. **Should always be set to true for now.**
 
 The API currently returns a `MotisSuccess` message in case of success and a `MotisError` message otherwise. In the future, it will return information about trips affected by the simulation.
+
+Example API call (see below for examples for the different measure types):
+
+```json
+{
+  "destination": { "type": "Module", "target": "/paxforecast/apply_measures" },
+  "content_type": "PaxForecastApplyMeasuresRequest",
+  "content": {
+    "universe": 1,
+    "measures": [
+      {
+        "measure_type": "RtUpdateMeasure",
+        "measure": {
+          "recipients": {
+            "trips": [],
+            "stations": [
+              "8000123"
+            ]
+          },
+          "time": 1643806800,
+          "type": "RIBasis",
+          "content": "{\n  \"meta\": {\n    \"id\": \"636fb640-c935-4c57-baeb-1c3e597cb47e\",\n ..."
+        }
+      }
+    ],
+    "replace_existing": true,
+  },
+  "id": 0
+}
+```
 
 # Measures
 
