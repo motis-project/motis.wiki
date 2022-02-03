@@ -14,12 +14,12 @@ Each universe has an ID (currently a 32 bit unsigned integer). The main universe
 
 To create a new universe, use the `/paxmon/fork_universe` API with a request of type `PaxMonForkUniverseRequest`. It has the following fields:
 
-- `universe` (int): ID of the base universe. This is the universe that is copied. Specify `0` to copy the main universe or a forked universe to create a fork of that universe. The base universe can be destroyed before universes forked from it are destroyed, i.e. forked universes don't depend on their base universe once forked (note that the main universe can't be destroyed).
+- `universe` (u32): ID of the base universe. This is the universe that is copied. Specify `0` to copy the main universe or a forked universe to create a fork of that universe. The base universe can be destroyed before universes forked from it are destroyed, i.e. forked universes don't depend on their base universe once forked (note that the main universe can't be destroyed).
 - `fork_schedule` (bool): If set to true, the schedule is frozen and copied as well. This is required for the simulation of real-time updates or if MOTIS is run in live mode where real-time updates may be applied before the universe is destroyed. If set to false, reuse the schedule of the base universe. Normally, this should always be set to true.
 
 The API returns a `PaxMonForkUniverseResponse` with the following fields:
-- `universe` (int): ID of the new universe. Use this for further paxmon and paxforecast API calls. Remember to destroy the universe once it is no longer needed.
-- `schedule` (int): Schedule ID of the new universe. Use this for API calls to other modules such as `/routing`. Note that only some API calls accept a `schedule` parameter (most API calls only support the main universe/schedule).
+- `universe` (u32): ID of the new universe. Use this for further paxmon and paxforecast API calls. Remember to destroy the universe once it is no longer needed.
+- `schedule` (u64): Schedule ID of the new universe. Use this for API calls to other modules such as `/routing`. Note that only some API calls accept a `schedule` parameter (most API calls only support the main universe/schedule).
 
 Example API request:
 
@@ -53,7 +53,7 @@ Example API response:
 
 A parallel universe must be destroyed when it is no longer needed. To destroy a universe, use the `/paxmon/destroy_universe` API with a request of type `PaxMonDestroyUniverseRequest`. It has the following field:
 
-- `universe` (int): ID of the universe to destroy.
+- `universe` (u32): ID of the universe to destroy.
 
 Note that the main universe (ID 0) can't be deleted. The API will return an error in that case or if the universe with the given ID is not found.
 
@@ -88,7 +88,7 @@ Example API response:
 
 To request load information for a trip, use the `/paxmon/trip_load_info` API with a request of type `PaxMonGetTripLoadInfosRequest` with the following fields:
 
-- `universe` (int): Paxmon universe ID
+- `universe` (u32): Paxmon universe ID
 - `trips` (list of trip IDs): List of trips for which load information should be returned
 
 The API will return a `PaxMonGetTripLoadInfosResponse` with the following fields:
@@ -110,13 +110,13 @@ The API will return a `PaxMonGetTripLoadInfosResponse` with the following fields
       - `Known`: Known capacity (see `capacity` field)
       - `Unknown`: No capacity information for this section available
       - `Unlimited`: Unlimited capacity
-    - `capacity` (int): Capacity (max. number of passengers) (can only be used if `capacity_type` is `Known`)
+    - `capacity` (u32): Capacity (max. number of passengers) (can only be used if `capacity_type` is `Known`)
     - `passenger_cdf` (array of `PaxMonCdfEntry` objects): [Cumulative distribution function](https://en.wikipedia.org/wiki/Cumulative_distribution_function) (CDF) of the predicted passenger distribution for this section. The list is sorted in ascending order by number of passengers, i.e. the first entry gives the predicted minimum number of passengers and the last entry gives the predicted maximum number of passengers. See below for an example.
-      - `passengers` (int)
+      - `passengers` (u32)
       - `probability` (float)
     - `updated` (bool): Not used for this API
     - `possibly_over_capacity` (bool): True if this section may be over capacity, false if the maximum number of passengers predicted is within the capacity limits
-    - `expected_passengers` (int): Number of passengers according to planned journeys
+    - `expected_passengers` (u32): Number of passengers according to planned journeys
 
 Example API request:
 
@@ -165,3 +165,46 @@ Example CDF:
 ```
 
 Based on this CDF, the predicted minimum number of passengers is 346 (with a probability of 0.0001%) and the predicted maxmimum number of passengers is 362. The probability that there are 352 or fewer passengers in the trip is 36.1393% etc.
+
+# Passenger Groups
+
+Passenger groups are represented using the `PaxMonGroup` type in the API. It has the following fields:
+
+- `id` (u64): Internal ID of the group, automatically generated by MOTIS
+- `source` (`PaxMonDataSource` object): External ID of the group, given by the external source that added the group. Initially, there should be exactly one group per external ID (with probability 1), but additional groups with the same external ID (and different internal IDs) may be created by paxforecast when journeys break and there are multiple alternatives to choose from.
+  - `primary_ref` (u32): First part of the ID assigned by an external source
+  - `secondary_ref` (u32): Second part of the ID assigned by an external source
+- `passenger_count` (u32): Number of passengers
+- `planned_journey` (`PaxMonCompactJourney` object): Planned journey of the group. Must be a valid journey **at the time it is added**.
+  - `legs` (array of `PaxMonCompactJourneyLeg`): An ordered list of journey legs, one leg per trip used in the journey. Between every two consecutive legs there is an interchange. Each leg except the first contains information about the type of transfer in its `enter_transfer` field.
+    - `trip` (`TripServiceInfo` object): Trip used
+    - `enter_station` (`Station` object): Station where this group enters the trip
+    - `exit_station` (`Station` object): Station where this group exits the trip
+    - `enter_time` (unix timestamp): Time at which this group enters the trip. This must be the **schedule time** of the departure event of this trip at `enter_station`.
+    - `exit_time` (unix timestamp): Time at which this group exits the trip. This must be the **schedule time** of the arrival event of this trip at `exit_station`.
+    - `enter_transfer` (string): The type of transfer used between the previous leg and this leg. One of the following values:
+      - `NONE`: No transfer - this value is only used for the first leg of a journey.
+      - `SAME_STATION`: Transfer at the same station, i.e. the previous leg arrives at the station this leg departs at.
+      - `FOOTPATH`: Transfer using a footpath between two stations, i.e. the previous leg arrives at a different station than this leg departs at.
+- `probability` (float): Probability that this group is on the planned journey.
+- `planned_arrival_time` (unix timestamp): Scheduled arrival time of the group.
+- `added_time` (unix timestamp): Time the group was added to paxmon.
+
+## Adding Groups at Runtime
+
+Passenger groups can be added at runtime by sending a `PaxMonAddGroupsRequest` request to `/paxmon/add_groups`. It has the following fields:
+
+- `universe` (u32): Paxmon universe ID
+- `groups` (array of `PaxMonGroup`): List of groups to add. See above for a description of the `PaxMonGroup` type. The `id` field of the group is ignored, but all other fields must be set to correct values.
+
+The API returns a `PaxMonAddGroupsResponse` with the following field:
+
+- `ids` (array of u64): List of group IDs for the added groups. The position in this list corresponds to the position of the group in the request, i.e. the first ID is the generated ID for the first group specified in the request and so on.
+
+## Removing Groups at Runtime
+
+Passenger groups can be removed at runtime by sending a `PaxMonRemoveGroupsRequest` request to `/paxmon/remove_groups`. It has the following fields:
+
+- `universe` (u32): Paxmon universe ID
+- `ids` (array of u64): List of group IDs to remove.
+
