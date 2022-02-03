@@ -6,7 +6,7 @@ Simulations must be run in a separate paxmon universe. It is not possible to und
 
 The API request is of type `PaxForecastApplyMeasuresRequest` and takes these parameters:
 
-- `universe` (int): Paxmon universe ID
+- `universe` (u32): Paxmon universe ID
 - `measures` (list of measures): A list of measures to simulate. See below for a list of supported measure types and their properties. Each entry in the list has this format:
   - `measure_type` (string): Type of the measure (see below)
   - `measure` (object): Properties of the measure (depending on the measure type)
