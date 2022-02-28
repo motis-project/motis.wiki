@@ -106,7 +106,6 @@ Example: Announcement at 2022-02-02T13:00:00Z: Trip 789 is full. The announcemen
 - `planned_trips` (list of trip ids): Passengers that have at least one of the planned trips in their current journey should use the recommended trip
 - `planned_destinations` (list of station ids): Passengers that have one of the listed stations as their planned destination should use the recommended trip
 - `recommended_trip` (trip id): Passengers selected using the `planned...` fields above should switch to a journey containing this trip
-- `interchange_station` (station id): Passengers should switch to the recommeded trip at this station
 
 ### Real-time update (`RtUpdateMeasure`)
 
