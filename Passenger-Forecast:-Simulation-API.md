@@ -11,8 +11,10 @@ The API request is of type `PaxForecastApplyMeasuresRequest` and takes these par
   - `measure_type` (string): Type of the measure (see below)
   - `measure` (object): Properties of the measure (depending on the measure type)
 - `replace_existing` (true): If set to true, only simulate the measures given in this API call. If set to false, measures from previous calls are kept and merged with the new measures for this simulation. **Should always be set to true for now.**
+- `include_before_trip_load_info` (bool): If set to true, `before_edges` in the response (in `PaxMonUpdatedTrip`) is set, otherwise it will be empty. It contains load information for all trip edges before any changes were made. (Note that if the trip route is modified using real-time updates, this contains the state of the trip before any of those changes were applied.)
+- `include_after_trip_load_info` (bool): If set to true, `after_edges` in the response (in `PaxMonUpdatedTrip`) is set, otherwise it will be empty. It contains load information for all trip edges after all changes were made. (Note that if the trip route is modified using real-time updates, this contains the state of the trip after any of those changes were applied.)
 
-The API currently returns a `MotisSuccess` message in case of success and a `MotisError` message otherwise. In the future, it will return information about trips affected by the simulation.
+The API returns a `PaxForecastApplyMeasuresResponse` message in case of success and a `MotisError` message otherwise.
 
 Example API call (see below for examples for the different measure types):
 
