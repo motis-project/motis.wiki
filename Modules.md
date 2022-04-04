@@ -4,6 +4,7 @@
   time-dependent graph
 - **csa**: Connection Scan Algorithm
 - **tripbased**: Trip-Based Public Transit Routing
+- **raptor**: Round-Based Public Transit Routing
 
 ## Intermodal routing
 
