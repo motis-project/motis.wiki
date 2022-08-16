@@ -5,7 +5,7 @@ The steps to build the MOTIS distribution you can also download can found be [he
 
 Requirements:
 
-- A recent C++ compiler: Either [Clang](https://llvm.org/) 11 (or newer) or GCC 10 (or newer)
+- A recent C++ compiler: Either [Clang](https://llvm.org/) 14 (or newer) or GCC 11 (or newer)
 - CMake 3.17 (or newer): [cmake.org](https://cmake.org/download/) ([Ubuntu APT Repository](https://apt.kitware.com/))
 - Ninja: [ninja-build.org](https://ninja-build.org/)
 - Git
@@ -27,16 +27,16 @@ Make sure the right compiler is used, e.g. by setting `CC` and `CXX` environment
 Example toolchain file (clang with libc++):
 
 ```cmake
-# clang11-toolchain.cmake
-set(CMAKE_C_COMPILER /usr/bin/clang-11)
-set(CMAKE_CXX_COMPILER /usr/bin/clang++-11)
+# clang14-toolchain.cmake
+set(CMAKE_C_COMPILER /usr/bin/clang-14)
+set(CMAKE_CXX_COMPILER /usr/bin/clang++-14)
 
 set(CMAKE_C_FLAGS "-fcolor-diagnostics" CACHE STRING "" FORCE)
 set(CMAKE_CXX_FLAGS "-fcolor-diagnostics -stdlib=libc++" CACHE STRING "" FORCE)
 ```
 
 ```sh
-cmake -DCMAKE_TOOLCHAIN_FILE=path/to/clang11-toolchain.cmake -DCMAKE_BUILD_TYPE=Release -GNinja ..
+cmake -DCMAKE_TOOLCHAIN_FILE=path/to/clang14-toolchain.cmake -DCMAKE_BUILD_TYPE=Release -GNinja ..
 ```
 
 Example without toolchain file:
