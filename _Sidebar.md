@@ -7,6 +7,7 @@
 
 ## Using MOTIS
 
+* [[Installation and Setup]]
 * [[Configuration]]
 * [[Modules]]
 * [[Tools]]
