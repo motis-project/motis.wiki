@@ -1,3 +1,6 @@
+**This sets up the release version of MOTIS. For a developer setup see the [other piki pages](https://github.com/motis-project/motis/wiki)**
+
+
 There are different options to start MOTIS:
 
   - Docker (on any system that supports Docker)
