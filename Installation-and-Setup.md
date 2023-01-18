@@ -58,37 +58,37 @@ mv test-data-aachen/zeitvs input/schedule
 mv test-data-aachen/aachen.osm.pbf input/osm.pbf
 
 # Write config.ini
-echo -e "\
-modules=intermodal\n\
-modules=routing\n\
-modules=railviz\n\
-modules=path\n\
-modules=lookup\n\
-modules=address\n\
-modules=guesser\n\
-modules=tiles\n\
-modules=osrm\n\
-modules=ppr\n\
-modules=parking\n\
-\n\
-server.static_path=motis/web\n\
-dataset.begin=20210809\n\
-\n\
-[import]\n\
-paths=schedule:input/schedule\n\
-paths=osm:input/osm.pbf\n\
-\n\
-[osrm]\n\
-profiles=motis/osrm-profiles/car.lua\n\
-profiles=motis/osrm-profiles/bike.lua\n\
-profiles=motis/osrm-profiles/bus.lua\n\
-\n\
-[ppr]\n\
-profile=motis/ppr-profiles/default.json\n\
-\n\
-[tiles]\n\
-profile=motis/tiles-profiles/background.lua\n\
-\n" > input/config.ini
+cat <<EOT >> input/config.ini
+modules=intermodal
+modules=routing
+modules=railviz
+modules=path
+modules=lookup
+modules=address
+modules=guesser
+modules=tiles
+modules=osrm
+modules=ppr
+modules=parking
+
+server.static_path=motis/web
+dataset.begin=20210809
+
+[import]
+paths=schedule:input/schedule
+paths=osm:input/osm.pbf
+
+[osrm]
+profiles=motis/osrm-profiles/car.lua
+profiles=motis/osrm-profiles/bike.lua
+profiles=motis/osrm-profiles/bus.lua
+
+[ppr]
+profile=motis/ppr-profiles/default.json
+
+[tiles]
+profile=motis/tiles-profiles/background.lua
+EOT
 
 # Set permissions
 # - some timetables come without read access
@@ -129,20 +129,21 @@ mv test-data-aachen/zeitvs input/schedule
 mv test-data-aachen/aachen.osm.pbf input/osm.pbf
 
 # Write config.ini
-echo -e "\
-modules=intermodal\n\
-modules=routing\n\
-modules=railviz\n\
-modules=path\n\
-modules=lookup\n\
-modules=address\n\
-modules=guesser\n\
-modules=tiles\n\
-modules=osrm\n\
-modules=ppr\n\
-modules=parking\n\
-\n\
-dataset.begin=20210809\n" > input/config.ini
+cat <<EOT >> input/config.ini
+modules=intermodal
+modules=routing
+modules=railviz
+modules=path
+modules=lookup
+modules=address
+modules=guesser
+modules=tiles
+modules=osrm
+modules=ppr
+modules=parking
+
+dataset.begin=20210809
+EOT
 
 # Set permissions
 # - some timetables come without read access
@@ -151,24 +152,25 @@ chmod -R +r input
 chmod -R -w input
 
 # Write Docker Compose file.
-echo "\
-version: "3.9"\n\
-services:\n\
-  motis-aachen:\n\
-    image: ghcr.io/motis-project/motis:v0.8\n\
-    ports:\n\
-      - "8080:8080"\n\
-    volumes:\n\
-      - type: bind\n\
-        source: ./input\n\
-        target: /input\n\
-        read_only: true\n\
-      - type: volume\n\
-        source: data-volume\n\
-        target: /data\n\
-    restart: always\n\
-volumes:\n\
- data-volume:\n" > docker-compose.yml
+echo <<EOT >> docker-compose.yml
+version: "3.9"
+services:
+  motis-aachen:
+    image: ghcr.io/motis-project/motis:v0.8
+    ports:
+      - "8080:8080"
+    volumes:
+      - type: bind
+        source: ./input
+        target: /input
+        read_only: true
+      - type: volume
+        source: data-volume
+        target: /data
+    restart: always
+volumes:
+ data-volume:
+EOT
 
 # Run.
 docker compose up
