@@ -61,7 +61,7 @@ mv test-data-aachen/zeitvs input/schedule
 mv test-data-aachen/aachen.osm.pbf input/osm.pbf
 
 # Write config.ini
-echo "\
+echo -e "\
 modules=intermodal\n\
 modules=routing\n\
 modules=railviz\n\
@@ -132,7 +132,7 @@ mv test-data-aachen/zeitvs input/schedule
 mv test-data-aachen/aachen.osm.pbf input/osm.pbf
 
 # Write config.ini
-echo "\
+echo -e "\
 modules=intermodal\n\
 modules=routing\n\
 modules=railviz\n\
