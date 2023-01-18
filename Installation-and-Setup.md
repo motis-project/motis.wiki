@@ -42,10 +42,7 @@ rm -rf motis-linux-amd64.tar.bz2
 rm -rf aachen.zip
 rm -rf data
 
-# Download and extract MOTIS.
-# Note: this is for AVX2-enabled x86-64 systems.
-#       change the URL according to your
-#       system's architecture and operating system.
+# Download and extract MOTIS. Change URL for other CPU architecture / OS.
 wget https://github.com/motis-project/motis/releases/latest/download/motis-linux-amd64.tar.bz2
 tar xf motis-linux-amd64.tar.bz2
 
