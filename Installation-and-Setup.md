@@ -178,4 +178,66 @@ docker compose up
 
 # Windows Setup
 
-`TODO`
+```pwsh
+$Version = "v0.10.1"
+
+# Clear data from previous runs.
+Remove-Item -Recurse -Force -Confirm:$false motis
+Remove-Item -Recurse -Force -Confirm:$false test-data-aachen
+Remove-Item -Recurse -Force -Confirm:$false input
+Remove-Item -Recurse -Force -Confirm:$false motis-windows.zip
+Remove-Item -Recurse -Force -Confirm:$false aachen.zip
+Remove-Item -Recurse -Force -Confirm:$false data
+
+# Download and extract MOTIS. Change URL for other CPU architecture / OS.
+Invoke-WebRequest https://github.com/motis-project/motis/releases/download/$Version/motis-windows.zip -OutFile motis-windows.zip
+Expand-Archive motis-windows.zip -DestinationPath motis
+
+# Download a small test dataset from Aachen, Germany
+# This includes the timetable + OSM region extract for the core-city only.
+Invoke-WebRequest https://github.com/motis-project/test-data/archive/refs/heads/aachen.zip -OutFile aachen.zip
+Expand-Archive aachen.zip -DestinationPath .
+
+# Create input folder.
+New-Item -Type Directory input/schedule
+Expand-Archive test-data-aachen/AVV_HAFAS_520.zip -DestinationPath input/schedule
+Move-Item -Force test-data-aachen/zeitvs input/schedule
+Move-Item test-data-aachen/aachen.osm.pbf input/osm.pbf
+
+# Create config file
+$Config = @"
+modules=intermodal
+modules=routing
+modules=railviz
+modules=path
+modules=lookup
+modules=address
+modules=guesser
+modules=tiles
+modules=osrm
+modules=ppr
+modules=parking
+
+server.static_path=motis/web
+dataset.begin=20210809
+
+[import]
+paths=schedule:input/schedule
+paths=osm:input/osm.pbf
+
+[osrm]
+profiles=motis/osrm-profiles/car.lua
+profiles=motis/osrm-profiles/bike.lua
+profiles=motis/osrm-profiles/bus.lua
+
+[ppr]
+profile=motis/ppr-profiles/default.json
+
+[tiles]
+profile=motis/tiles-profiles/background.lua
+"@ 
+Out-File -FilePath input/config.ini -InputObject $Config -Encoding utf8 -Force
+
+# Start MOTIS
+./motis/motis -c input/config.ini
+```
