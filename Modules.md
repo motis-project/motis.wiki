@@ -49,3 +49,7 @@ For more information see [[Real Time Updates]].
 
 - **paxmon**: Passenger flow model that can detect when connections break
 - **paxforecast**: Updates the passenger flow model when connections break using real-time routed connection alternatives
+
+# Modules compatible to the new core
+
+![image](https://github.com/motis-project/motis/assets/1915889/5d32405b-5b92-4847-a335-08d3bef26aa3)
