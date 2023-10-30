@@ -23,11 +23,11 @@ For usage information, invoke the tool using `--help`.
 the _routing_ and _csa_ module:
 
 ```sh
-motis generate -c config.ini \
-  --query_count 100 \
-  --query_type pretrip \
-  --targets /routing \
-  --targets /csa/cpu
+motis generate \
+  --message_type routing \
+  --start_type ontrip_station \
+  --dest_type station \
+  --routers /nigiri /routing
 ```
 
 `config.ini` should include the basic dataset configuration (schedule location,
