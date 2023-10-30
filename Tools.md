@@ -2,16 +2,15 @@
 
 Since version 0.5 MOTIS provides the following tools as sub commands. Before, they were separate binaries.
 
-- **`motis generate`**: Generate random routing requests between stations
-- **`motis intermodal_generate`**: Generate random intermodal routing requests
-  between geo coordinates
+- **`motis generate`**: Generate random routing requests
 - **`motis compare`**: Compare routing results
-- **`motis intermodal_compare`**: Compare routing results (supports all
-  routing responses, including intermodal responses)
 - **`motis analyze`**: Prints routing statistics (timings, memory usage...)
 - **`motis print`**: Prints routing responses
 - **`motis xtract`**: Creates schedule subsets
 - **`motis rewrite`**: Changes the target of all messages in a file
+- **`gtfsrt-json2pb`**: Convert GTFS-RT JSON to protobuf
+- **`gtfsrt-pb2json`**: Convert GTFS-RT protobuf to JSON
+
 
 ## Random routing query generation
 
