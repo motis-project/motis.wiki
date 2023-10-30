@@ -33,13 +33,6 @@ motis generate \
 `config.ini` should include the basic dataset configuration (schedule location,
 date etc.).
 
-This example generates four output files:
-
-- `queries-fwd-routing.txt`: Forward queries for target `/routing`
-- `queries-bwd-routing.txt`: Backward queries for target `/routing`
-- `queries-fwd-csa_cpu.txt`: Forward queries for target `/csa/cpu`
-- `queries-bwd-csa_cpu.txt`: Backward queries for target `/csa/cpu`
-
 Each file contains one query (JSON) per line and can be processed by MOTIS
 in batch mode. The same queries are generated for each target (in the same
 order and using the same message ids).
