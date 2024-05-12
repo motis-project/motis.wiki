@@ -57,7 +57,6 @@ modules=nigiri
 
 intermodal.router=nigiri
 server.static_path=motis/web
-dataset.no_schedule=true
 
 [import]
 paths=schedule-avv:AVV_GTFS_mit_SPNV_20231028.zip
