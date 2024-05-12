@@ -109,28 +109,23 @@ Move-Item test-data-aachen/aachen.osm.pbf input/osm.pbf
 # Create config file
 $Config = @"
 modules=intermodal
-modules=routing
-modules=railviz
-modules=path
-modules=lookup
 modules=address
-modules=guesser
 modules=tiles
 modules=osrm
 modules=ppr
 modules=parking
+modules=nigiri
 
+intermodal.router=nigiri
 server.static_path=motis/web
-dataset.begin=20210809
 
 [import]
-paths=schedule:input/schedule
-paths=osm:input/osm.pbf
+paths=schedule-avv:AVV_GTFS_mit_SPNV_20231028.zip
+paths=osm:aachen.osm.pbf
 
 [osrm]
 profiles=motis/osrm-profiles/car.lua
 profiles=motis/osrm-profiles/bike.lua
-profiles=motis/osrm-profiles/bus.lua
 
 [ppr]
 profile=motis/ppr-profiles/default.json
